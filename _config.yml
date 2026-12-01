@@ -1,0 +1,26 @@
+# Ontonyx 회사 사이트 (GitHub Pages · Jekyll)
+# ─────────────────────────────────────────────
+# 바꿀 값은 모두 여기 한 곳에 있다. 고치면 모든 페이지가 함께 바뀐다.
+#   - 문의 이메일: 회사 전용 메일이 생기면 contact_email 만 바꾼다
+#   - 초안 표시: 출시 전 최종 검토가 끝나면 draft 를 false 로
+#   - 도메인을 사면: 저장소 Settings → Pages → Custom domain (이 파일은 url 만 바꿈)
+# ─────────────────────────────────────────────
+title: Ontonyx
+url: "https://ontonyx.github.io"
+
+company_ko: 온토닉스
+company_en: Ontonyx            # 영문 회사명은 모든 곳에서 Ontonyx (D-U-N-S · Google 결제 프로필과 같게)
+contact_email: zianomd8810@gmail.com
+
+# 개인정보 보호책임자: 법은 "성명 또는 고충 처리 부서의 명칭과 연락처"를 적게 한다(개인정보 보호법 제30조).
+# 이름 대신 직책 + 담당 창구 이름 + 연락처로 적는다.
+privacy_officer_title: 대표
+privacy_desk: 온토닉스 개인정보 보호 창구
+
+draft: true                    # true 면 모든 페이지 위에 "초안 — 출시 전 최종 검토" 표시
+policy_version: "초안 0.1"
+policy_date: "2026-12-01"
+
+markdown: kramdown
+exclude:
+  - README.md
