@@ -18,7 +18,7 @@ privacy_officer_title: 대표
 privacy_desk: 온토닉스 개인정보 보호 창구
 
 draft: true                    # true 면 모든 페이지 위에 "초안 — 출시 전 최종 검토" 표시
-policy_version: "초안 0.5"
+policy_version: "초안 0.6"
 policy_date: "2026-12-04"
 
 markdown: kramdown
