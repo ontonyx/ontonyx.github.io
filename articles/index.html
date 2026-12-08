@@ -1,0 +1,30 @@
+---
+layout: default
+title: 글
+permalink: /articles/
+description: 부모가 고민하는 것들에 대한 질문·답 글과, 앱을 만드는 과정의 개발 일기.
+---
+{% assign qa = site.articles | sort: "date" | reverse %}
+{% assign journal = site.journal | sort: "date" | reverse %}
+<div class="wrap section">
+  <h1 class="h-page">글</h1>
+  <p class="lead">부모가 고민하는 것들에 대한 질문·답, 그리고 앱을 만드는 과정의 이야기.</p>
+
+  <h2 style="font-size: 19px; margin-top: 32px">질문·답</h2>
+  {% if qa.size > 0 %}
+  <div class="post-grid">
+    {% for p in qa %}
+    <a class="post-card pearl" href="{{ p.url | relative_url }}"><span class="k">{{ p.kind | default: "질문·답" }}</span><strong>{{ p.title }}</strong><span class="s">{{ p.summary | default: p.answer }}</span></a>
+    {% endfor %}
+  </div>
+  {% else %}<p class="empty">곧 첫 글이 올라와요.</p>{% endif %}
+
+  <h2 id="journal" style="font-size: 19px; margin-top: 40px">개발 일기</h2>
+  {% if journal.size > 0 %}
+  <div class="post-grid">
+    {% for p in journal %}
+    <a class="post-card pearl" href="{{ p.url | relative_url }}"><span class="k journal">개발 일기</span><strong>{{ p.title }}</strong><span class="s">{{ p.summary }}</span></a>
+    {% endfor %}
+  </div>
+  {% else %}<p class="empty">만드는 과정의 이야기를 곧 올릴게요.</p>{% endif %}
+</div>

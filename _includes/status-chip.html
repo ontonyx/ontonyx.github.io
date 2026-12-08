@@ -1,0 +1,1 @@
+{% assign app = include.app %}{% case app.status %}{% when "building" %}만들고 있어요 · {{ app.launch_target }}{% when "beta_recruit" %}베타 테스터 모집 중{% when "beta" %}베타 테스트 중 · {{ app.launch_target }}{% when "launched" %}출시{% when "dormant" %}쉬는 중{% when "retired" %}서비스 종료{% endcase %}

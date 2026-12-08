@@ -1,0 +1,21 @@
+---
+layout: app
+app: home-guild
+tab: updates
+crumb: 바뀐 것 소식
+title: 우리집 길드 바뀐 것 소식
+permalink: /home-guild/updates/
+description: 우리집 길드가 의견을 받아 어떻게 바뀌었는지 알려 드립니다.
+---
+{% assign items = site.updates | where: "app", "home-guild" | sort: "date" | reverse %}
+<h1>바뀐 것 소식</h1>
+<p>보내 주신 의견으로 이렇게 바뀌었어요.</p>
+{% if items.size > 0 %}
+{% for u in items %}
+<div class="panel">
+  <p class="muted" style="margin: 0; font-size: 13px">{{ u.date | date: "%Y-%m-%d" }}{% if u.version %} · {{ u.version }}{% endif %}</p>
+  <h2 style="margin-top: 6px">{{ u.title }}</h2>
+  {{ u.content }}
+</div>
+{% endfor %}
+{% else %}<p class="empty" style="color: var(--mu); border-color: var(--ln)">첫 소식은 베타 테스트가 시작되면 올라와요.</p>{% endif %}

@@ -1,21 +1,15 @@
 <!doctype html>
-<html lang="{{ page.lang | default: 'ko' }}">
+<html lang="{{ page.lang | default: site.lang | default: 'ko' }}">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.company_en }}</title>
-  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+{% include head.html %}
 </head>
-<body>
+<body class="sky{% if page.body_class %} {{ page.body_class }}{% endif %}">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
   {% include draft.html %}
-  <header class="site">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.company_en }}</a>
-  </header>
-  <main>
+  {% include header.html %}
+  <main id="main">
     {{ content }}
   </main>
-  <footer class="site">
-    <p>{{ site.company_ko }} ({{ site.company_en }}) · 문의 <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
-  </footer>
+  {% include footer.html %}
 </body>
 </html>

@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{% comment %}
+  질문·답 글 (마케팅 방침 13): 질문형 제목 → 첫 문단에 바로 답 → 본문 → 자주 묻는 질문 → 마지막 한 줄만 앱 소개.
+  머리글: title(질문), answer(첫 문단 2~3문장), faq(질문·답 목록), app(이어지는 앱 id), kind(질문·답 / 무료 체크리스트)
+{% endcomment %}
+{% assign app = site.data.apps | where: "id", page.app | first %}
+<article class="wrap prose-wrap">
+  <div class="prose pearl">
+    <p class="kicker">{{ page.kind | default: "질문·답" }}{% if app %} · {{ app.name_ko }}{% endif %}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.answer %}<p class="answer">{{ page.answer }}</p>{% endif %}
+    {{ content }}
+    {% if page.faq %}
+    <h2>자주 묻는 질문</h2>
+    <dl class="faq">
+      {% for f in page.faq %}<dt>{{ f.q }}</dt><dd>{{ f.a }}</dd>{% endfor %}
+    </dl>
+    {% endif %}
+    {% if app %}
+    <p class="tail">이 생각을 담아 만든 앱이 <a href="{{ '/' | append: app.id | append: '/' | relative_url }}">{{ app.name_ko }}</a>입니다.</p>
+    {% endif %}
+  </div>
+</article>
+{% if page.faq %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in page.faq %}{"@type":"Question","name":{{ f.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}{% endfor %}]}</script>
+{% endif %}

@@ -1,0 +1,30 @@
+# 앱 하나 = 한 덩어리. status 를 바꾸면 회사 첫 화면 카드와 앱 페이지의 큰 버튼·칸이 저절로 바뀐다.
+# status: idea(숨김) · building(만드는 중) · beta_recruit(베타 모집) · beta(베타 중) · launched(출시) · dormant(쉬는 중) · retired(은퇴)
+# 구조 표준: ai-company-hq/docs/표준/홈페이지_구조_표준.md 2절
+
+- id: home-guild
+  name_ko: 우리집 길드
+  name_en: Home Guild
+  tagline: 잔소리 대신, 도장 한 번.
+  summary: 초등학생 아이가 스스로 할 일을 체크하고, 부모는 저녁에 도장 한 번으로 확인하는 가족 앱입니다.
+  status: building
+  platforms: [android]
+  play_url: ""                 # launched 때 채움
+  beta_form_url: ""            # 베타 테스터 신청 구글 폼
+  notify_form_url: ""          # 출시 알림 신청 구글 폼
+  beta_period: ""              # 예: "2027-03-02 ~ 2027-03-15"
+  launch_target: 2027년 봄
+  family_app: true             # true 면 "아이 정보 약속" 블록 자동 표시
+  icon: /assets/apps/home-guild/icon.png
+  mascot: /assets/apps/home-guild/hamster.png
+  screenshots: []              # 출시 무렵: /assets/apps/home-guild/shot-1.png ... (아이 이름은 "아이 1" 등 가짜로)
+  theme:                       # 앱 방의 옷 (앱 src/theme 의 실제 값)
+    primary: "#7F2438"         # wine — 버튼·제목
+    on_primary: "#FFF4E4"
+    accent: "#F5942A"          # orange
+    background: "#FFF4E4"      # cream
+    surface: "#FFFFFF"
+    ink: "#3F1E14"
+    muted: "#7A5E50"
+    line: "#E5D3BF"
+    chip: "#F3E1DC"

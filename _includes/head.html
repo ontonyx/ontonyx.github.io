@@ -1,0 +1,27 @@
+{% assign page_title = page.title | default: site.title %}
+{% if page_title == site.title %}{% assign full_title = site.company_en | append: " · " | append: site.company_ko %}{% else %}{% assign full_title = page_title | append: " | " | append: site.company_en %}{% endif %}
+{% assign desc = page.description | default: site.description %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ full_title }}</title>
+<meta name="description" content="{{ desc | strip_html | strip_newlines | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.company_en }}">
+<meta property="og:title" content="{{ full_title | escape }}">
+<meta property="og:description" content="{{ desc | strip_html | strip_newlines | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ page.og_image | default: '/assets/brand/og.jpg' | absolute_url }}">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#0B0D12">
+{% if site.google_site_verification != "" %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
+{% if site.naver_site_verification != "" %}<meta name="naver-site-verification" content="{{ site.naver_site_verification }}">{% endif %}
+<link rel="icon" href="{{ '/assets/brand/ontonyx-mark-small.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+{% if site.analytics_script != "" %}<script defer src="{{ site.analytics_script }}"></script>{% endif %}
+{% if page.url == "/" %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"{{ site.company_en }}","alternateName":"{{ site.company_ko }}","url":"{{ site.url }}","logo":"{{ '/assets/brand/ontonyx-mark.svg' | absolute_url }}","email":"{{ site.contact_email }}"}</script>
+{% endif %}

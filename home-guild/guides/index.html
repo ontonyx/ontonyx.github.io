@@ -1,0 +1,17 @@
+---
+layout: app
+app: home-guild
+tab: guides
+crumb: 무료 자료
+title: 우리집 길드 무료 자료
+permalink: /home-guild/guides/
+description: 앱 없이도 쓸모 있는 부모용 무료 체크리스트와 가이드.
+---
+{% assign items = site.guides | where: "app", "home-guild" %}
+<h1>무료 자료</h1>
+<p>앱이 없어도 쓸모 있는 체크리스트와 가이드예요. 자유롭게 내려받아 쓰세요.</p>
+{% if items.size > 0 %}
+<div class="card-list">
+  {% for g in items %}<a href="{{ g.url | relative_url }}" style="background: var(--sf); border-color: var(--ln); color: var(--ink)"><strong>{{ g.title }}</strong><br><span class="muted">{{ g.summary }}</span></a>{% endfor %}
+</div>
+{% else %}<p class="empty" style="color: var(--mu); border-color: var(--ln)">곧 첫 자료가 올라와요.</p>{% endif %}

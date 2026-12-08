@@ -1,0 +1,34 @@
+{% assign live_channels = site.data.channels | where_exp: "c", "c.url != ''" %}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="{{ '/' | relative_url }}">{% include logo.html size=28 %}<span class="wordmark">Ontonyx</span></a>
+      <p>{{ site.company_ko }}({{ site.company_en }}) · 한 사람이 만드는 작은 앱 회사</p>
+      <p>문의 <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
+      {% if site.business.registration_no != "" %}<p class="small">사업자등록번호 {{ site.business.registration_no }}{% if site.business.mail_order_no != "" %} · 통신판매업 {{ site.business.mail_order_no }}{% endif %}{% if site.business.address != "" %} · {{ site.business.address }}{% endif %}</p>{% endif %}
+    </div>
+    <nav class="footer-col" aria-label="회사">
+      <strong>회사</strong>
+      <a href="{{ '/about/' | relative_url }}">회사 소개</a>
+      <a href="{{ '/promise/' | relative_url }}">아이 정보 약속</a>
+      <a href="{{ '/creators/' | relative_url }}">크리에이터 협업</a>
+      <a href="{{ '/press/' | relative_url }}">보도 자료실</a>
+      <a href="{{ '/subscribe/' | relative_url }}">소식 받기</a>
+      {% if site.status_url != "" %}<a href="{{ site.status_url }}">서비스 상태</a>{% endif %}
+    </nav>
+    <nav class="footer-col" aria-label="앱">
+      <strong>앱</strong>
+      {% for app in site.data.apps %}{% unless app.status == "idea" %}
+      <a href="{{ '/' | append: app.id | append: '/' | relative_url }}">{{ app.name_ko }}</a>
+      <a class="sub" href="{{ '/' | append: app.id | append: '/privacy/' | relative_url }}">개인정보 처리방침</a>
+      <a class="sub" href="{{ '/' | append: app.id | append: '/delete-account/' | relative_url }}">계정·데이터 삭제</a>
+      {% endunless %}{% endfor %}
+    </nav>
+    {% if live_channels.size > 0 %}
+    <nav class="footer-col" aria-label="채널">
+      <strong>다른 곳에서도 만나요</strong>
+      {% for c in live_channels %}<a href="{{ c.url }}" rel="me">{{ c.label }}</a>{% endfor %}
+    </nav>
+    {% endif %}
+  </div>
+</footer>

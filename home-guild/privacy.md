@@ -1,5 +1,8 @@
 ---
-layout: default
+layout: app
+app: home-guild
+tab: privacy
+crumb: 개인정보 처리방침
 title: 우리집 길드 개인정보 처리방침
 permalink: /home-guild/privacy/
 ---

@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{% comment %}
+  앱 방: 회사 틀(머리·맨 아래)은 그대로, 가운데만 그 앱의 옷(_data/apps.yml 의 theme).
+  페이지 머리글에 app: <앱 id> 가 있어야 한다. 탭은 내용이 있을 때만 보인다.
+{% endcomment %}
+{% assign app = site.data.apps | where: "id", page.app | first %}
+{% assign t = app.theme %}
+{% assign app_guides = site.guides | where: "app", app.id %}
+{% assign app_updates = site.updates | where: "app", app.id %}
+{% assign base = '/' | append: app.id | append: '/' %}
+<div class="app-room" style="--p: {{ t.primary }}; --on-p: {{ t.on_primary }}; --a: {{ t.accent }}; --bg: {{ t.background }}; --sf: {{ t.surface }}; --ink: {{ t.ink }}; --mu: {{ t.muted }}; --ln: {{ t.line }}; --chip: {{ t.chip }};">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="위치"><a href="{{ '/' | relative_url }}">온토닉스</a> › <a href="{{ base | relative_url }}">{{ app.name_ko }}</a>{% if page.crumb %} › {{ page.crumb }}{% endif %}</nav>
+    <nav class="app-tabs" aria-label="{{ app.name_ko }} 메뉴">
+      <a href="{{ base | relative_url }}"{% if page.tab == "home" %} aria-current="page"{% endif %}>소개</a>
+      {% if app.status == "beta_recruit" or app.status == "beta" %}<a href="{{ base | append: 'beta/' | relative_url }}"{% if page.tab == "beta" %} aria-current="page"{% endif %}>베타 테스트</a>{% endif %}
+      <a href="{{ base | append: 'faq/' | relative_url }}"{% if page.tab == "faq" %} aria-current="page"{% endif %}>자주 묻는 질문</a>
+      {% if app_guides.size > 0 %}<a href="{{ base | append: 'guides/' | relative_url }}"{% if page.tab == "guides" %} aria-current="page"{% endif %}>무료 자료</a>{% endif %}
+      {% if app_updates.size > 0 %}<a href="{{ base | append: 'updates/' | relative_url }}"{% if page.tab == "updates" %} aria-current="page"{% endif %}>바뀐 것 소식</a>{% endif %}
+      {% if app.status == "launched" %}<a href="{{ base | append: 'help/' | relative_url }}"{% if page.tab == "help" %} aria-current="page"{% endif %}>도움말</a>{% endif %}
+      <a href="{{ base | append: 'privacy/' | relative_url }}"{% if page.tab == "privacy" %} aria-current="page"{% endif %}>개인정보</a>
+    </nav>
+    {{ content }}
+  </div>
+</div>

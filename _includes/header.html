@@ -1,0 +1,19 @@
+{% comment %} 회사 틀 머리. "글" 메뉴는 공개된 글이 있을 때만 보인다(빈 페이지를 걸지 않음). PC = 늘 보이는 메뉴, 폰 = ☰ 버튼. {% endcomment %}
+{% assign post_count = site.articles.size | plus: site.journal.size %}
+{% capture nav_links %}
+        <a href="{{ '/#apps' | relative_url }}">앱</a>
+        {% if post_count > 0 %}<a href="{{ '/articles/' | relative_url }}">글</a>{% endif %}
+        <a href="{{ '/about/' | relative_url }}">회사 소개</a>
+        <a href="{{ '/promise/' | relative_url }}">아이 정보 약속</a>
+        <a class="nav-cta" href="{{ '/subscribe/' | relative_url }}">소식 받기</a>
+{% endcapture %}
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.company_en }} 첫 화면">{% include logo.html size=34 %}<span class="wordmark">Ontonyx</span></a>
+    <nav class="nav nav-wide" aria-label="주 메뉴">{{ nav_links }}</nav>
+    <details class="menu">
+      <summary aria-label="메뉴 열기"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></summary>
+      <nav class="nav nav-drop" aria-label="주 메뉴">{{ nav_links }}</nav>
+    </details>
+  </div>
+</header>

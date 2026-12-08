@@ -1,5 +1,8 @@
 ---
-layout: default
+layout: app
+app: home-guild
+tab: privacy
+crumb: 계정·데이터 삭제
 title: 우리집 길드 계정·데이터 삭제 안내
 permalink: /home-guild/delete-account/
 ---

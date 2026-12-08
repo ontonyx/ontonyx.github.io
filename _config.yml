@@ -1,12 +1,18 @@
 # Ontonyx 회사 사이트 (GitHub Pages · Jekyll)
 # ─────────────────────────────────────────────
-# 바꿀 값은 모두 여기 한 곳에 있다. 고치면 모든 페이지가 함께 바뀐다.
-#   - 문의 이메일: 회사 전용 메일이 생기면 contact_email 만 바꾼다
+# 바꿀 값은 모두 여기와 _data/ 에 있다. 고치면 모든 페이지가 함께 바뀐다.
+#   - 앱 추가·상태 바꾸기: _data/apps.yml (status 를 바꾸면 큰 버튼과 칸이 저절로 바뀜)
+#   - 채널(블로그·인스타 등) 링크: _data/channels.yml (비어 있으면 화면에 안 보임)
+#   - 신청 폼 주소: 아래 forms (비어 있으면 버튼 대신 "준비 중")
 #   - 초안 표시: 출시 전 최종 검토가 끝나면 draft 를 false 로
 #   - 도메인: ontonyx.co.kr 연결됨. 저장소의 CNAME 파일은 지우지 않는다
+# 구조 표준: ai-company-hq/docs/표준/홈페이지_구조_표준.md
+# 이 저장소는 공개다. 이메일·전화·이름 같은 개인정보는 넣지 않는다(신청은 구글 폼 → 비공개 시트).
 # ─────────────────────────────────────────────
 title: Ontonyx
+description: 한 사람이 만드는 작은 앱 회사 온토닉스. 매일 겪는 작은 불편 하나를 분명하게 바꾸는 앱을 만듭니다.
 url: "https://ontonyx.co.kr"          # 2026-12-03 연결 (가비아 DNS + GitHub Pages Custom domain, HTTPS, 조직 도메인 확인)
+lang: ko
 
 company_ko: 온토닉스
 company_en: Ontonyx            # 영문 회사명은 모든 곳에서 Ontonyx (D-U-N-S · Google 결제 프로필과 같게)
@@ -21,6 +27,60 @@ draft: true                    # true 면 모든 페이지 위에 "초안 — �
 policy_version: "초안 0.6"
 policy_date: "2026-12-04"
 
+# 신청 폼 (구글 폼 주소. 응답은 회사 계정 비공개 시트로만) — 비어 있으면 버튼 대신 "준비 중"
+forms:
+  subscribe: ""                # 온토닉스 소식 받기 (회사 명단, 광고성 동의)
+  creators: ""                 # 크리에이터·커뮤니티 협업 문의
+
+# 맨 아래 사업자 정보 (비어 있으면 안 보임). 대표가 채운다
+business:
+  registration_no: ""          # 사업자등록번호
+  mail_order_no: ""            # 통신판매업 신고번호
+  address: ""                  # 사업장 주소
+
+# 검색 등록 (구글 서치 콘솔 · 네이버 서치어드바이저 "HTML 태그" 방식의 content 값만)
+google_site_verification: ""
+naver_site_verification: ""
+
+# 쿠키 없는 방문 통계 (도구를 정하면 스크립트 주소만) — 넣으면 처리방침·약속 페이지에 반영
+analytics_script: ""
+
+# 서비스 상태 페이지 (UptimeRobot 무료 상태 페이지 주소) — 비어 있으면 안 보임
+status_url: ""
+
+collections:
+  articles:                    # 질문·답 글 (검색·AI 답변용)
+    output: true
+    permalink: /articles/:name/
+  journal:                     # 개발 일기 · 이야기 재료
+    output: true
+    permalink: /journal/:name/
+  guides:                      # 무료 자료(무료 미끼) — 앱마다 /<앱>/guides/
+    output: true
+    permalink: /:path/
+  updates:                     # 바뀐 것 소식 — 앱마다
+    output: true
+    permalink: /:path/
+
+defaults:
+  - scope: { path: "", type: articles }
+    values: { layout: article }
+  - scope: { path: "", type: journal }
+    values: { layout: post, kind: 개발 일기 }
+  - scope: { path: "", type: guides }
+    values: { layout: app }
+  - scope: { path: "", type: updates }
+    values: { layout: app }
+
+plugins:
+  - jekyll-sitemap
+
 markdown: kramdown
+include:
+  - .well-known
 exclude:
   - README.md
+  - preview/
+  - node_modules/
+  - package.json
+  - package-lock.json

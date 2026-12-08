@@ -1,0 +1,18 @@
+{% comment %} 앱 상태에 따라 큰 버튼이 바뀐다 (구조 표준 2절 표). 폼 주소가 비어 있으면 깨진 링크 대신 "준비 중". {% endcomment %}
+{% assign app = include.app %}
+{% assign base = '/' | append: app.id | append: '/' %}
+<div class="cta-row">
+{% case app.status %}
+{% when "launched" %}
+  {% if app.play_url != "" %}<a class="btn btn-app" href="{{ app.play_url }}">Google Play에서 받기</a>{% else %}<span class="btn btn-wait">스토어 주소 준비 중</span>{% endif %}
+{% when "beta_recruit" %}
+  <a class="btn btn-app" href="{{ base | append: 'beta/' | relative_url }}">베타 테스터 신청하기</a>
+  {% if app.notify_form_url != "" %}<a class="btn btn-line" href="{{ app.notify_form_url }}">출시 알림만 받기</a>{% endif %}
+{% when "dormant" %}
+  <span class="note">지금은 쉬어 가는 중이에요. 처리방침과 삭제 안내는 계속 열려 있어요.</span>
+{% when "retired" %}
+  <span class="note">서비스를 마친 앱이에요. 삭제 안내는 계속 열려 있어요.</span>
+{% else %}
+  {% if app.notify_form_url != "" %}<a class="btn btn-app" href="{{ app.notify_form_url }}">출시되면 알려 주세요</a>{% else %}<span class="btn btn-wait">출시 알림 신청 — 곧 열려요</span>{% endif %}
+{% endcase %}
+</div>
