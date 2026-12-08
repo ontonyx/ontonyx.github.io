@@ -11,7 +11,7 @@
   platforms: [android]
   play_url: ""                 # launched 때 채움
   beta_form_url: "https://docs.google.com/forms/d/e/1FAIpQLSfdVo4flHfjOuKruOnXEQ44ZRymihoH8NPrC66XoPM4yddeow/viewform"   # 베타 테스터 신청 구글 폼 (응답 → 온토닉스 신청 명단(비공개) 시트)
-  notify_form_url: ""          # 출시 알림 신청 구글 폼
+  notify_form_url: "https://docs.google.com/forms/d/e/1FAIpQLSeU92vUAbQfB1ezcd4itfjrAymTlIxeaib1v-0leVwBkA4k_w/viewform"   # 출시 알림 신청 구글 폼 (응답 → 같은 비공개 시트, 탭 "우리집 길드 · 출시 알림")
   beta_period: ""              # 예: "2027-03-02 ~ 2027-03-15"
   launch_target: 2027년 봄
   family_app: true             # true 면 "아이 정보 약속" 블록 자동 표시
