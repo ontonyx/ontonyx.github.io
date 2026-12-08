@@ -38,19 +38,19 @@ a:hover{color:#fff}
   background-attachment:scroll}
 .sky>*{position:relative;z-index:1}
 .sky::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(2px 2px at 18% 22%,rgba(255,255,255,.95) 40%,transparent 100%),radial-gradient(1.6px 1.6px at 76% 58%,rgba(220,228,255,.9) 40%,transparent 100%),radial-gradient(1.8px 1.8px at 44% 81%,rgba(255,240,225,.9) 40%,transparent 100%);
-  background-size:349px 349px,457px 457px,521px 521px;animation:twinkle 9s ease-in-out infinite alternate}
-@keyframes twinkle{from{opacity:.25}to{opacity:.85}}
+  background-image:radial-gradient(2.2px 2.2px at 18% 22%,rgba(255,255,255,1) 40%,transparent 100%),radial-gradient(1.8px 1.8px at 76% 58%,rgba(220,228,255,1) 40%,transparent 100%),radial-gradient(2px 2px at 44% 81%,rgba(255,240,225,1) 40%,transparent 100%),radial-gradient(1.6px 1.6px at 62% 14%,rgba(255,255,255,1) 40%,transparent 100%),radial-gradient(1.8px 1.8px at 8% 47%,rgba(220,228,255,1) 40%,transparent 100%),radial-gradient(2.4px 2.4px at 91% 86%,rgba(255,255,255,1) 40%,transparent 100%);
+  background-size:269px 269px,331px 331px,389px 389px,443px 443px,307px 307px,557px 557px;animation:twinkle 7s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.1}to{opacity:1}}
 
 /* 진주 테두리: 흰빛·연보라·연분홍·하늘빛이 18초에 걸쳐 천천히 흐름 */
-.pearl{border:1px solid transparent;
+.pearl{border:1.5px solid transparent;
   background:linear-gradient(rgba(23,26,33,.9),rgba(23,26,33,.9)) padding-box,
-    linear-gradient(120deg,rgba(255,255,255,.28),rgba(200,190,255,.22),rgba(255,226,240,.26),rgba(180,220,255,.22),rgba(255,255,255,.28)) border-box;
-  background-size:100% 100%,300% 300%;animation:sheen 18s ease-in-out infinite alternate}
+    linear-gradient(120deg,rgba(255,255,255,.18),rgba(190,175,255,.55),rgba(255,214,235,.5),rgba(165,215,255,.55),rgba(255,255,255,.18)) border-box;
+  background-size:100% 100%,400% 400%;animation:sheen 14s ease-in-out infinite alternate}
 .pearl-light{border:1.5px solid transparent;
   background:linear-gradient(var(--card-bg,#fff),var(--card-bg,#fff)) padding-box,
     linear-gradient(120deg,rgba(255,255,255,.6),rgba(200,190,255,.55),rgba(255,226,240,.6),rgba(180,220,255,.55),rgba(255,255,255,.6)) border-box;
-  background-size:100% 100%,300% 300%;animation:sheen 18s ease-in-out infinite alternate}
+  background-size:100% 100%,400% 400%;animation:sheen 14s ease-in-out infinite alternate}
 @keyframes sheen{from{background-position:0 0,0% 50%}to{background-position:0 0,100% 50%}}
 @media (prefers-reduced-motion:reduce){.sky::before,.pearl,.pearl-light{animation:none}}
 
