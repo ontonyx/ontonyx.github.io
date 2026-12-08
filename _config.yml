@@ -39,7 +39,7 @@ business:
   address: ""                  # 사업장 주소
 
 # 검색 등록 (구글 서치 콘솔 · 네이버 서치어드바이저 "HTML 태그" 방식의 content 값만)
-google_site_verification: ""
+google_site_verification: "HS9xEEe1AFz7i8cVRppuWcvRqAset-alRmS13inQ6w4"
 naver_site_verification: ""
 
 # 쿠키 없는 방문 통계 (도구를 정하면 스크립트 주소만) — 넣으면 처리방침·약속 페이지에 반영
