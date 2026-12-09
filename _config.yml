@@ -24,8 +24,9 @@ privacy_officer_title: 대표
 privacy_desk: 온토닉스 개인정보 보호 창구
 
 draft: true                    # true 면 모든 페이지 위에 "초안 — 출시 전 최종 검토" 표시
-policy_version: "초안 0.6"
-policy_date: "2026-12-04"
+policy_version: "초안 0.7"
+policy_date: "2026-12-09"
+policy_effective: ""           # 시행일. 비어 있으면 "앱 출시일"로 보임 — draft 를 떼는 날 프리 테스트 시작일을 넣는다
 
 # 신청 폼 (구글 폼 주소. 응답은 회사 계정 비공개 시트로만) — 비어 있으면 버튼 대신 "준비 중"
 forms:
