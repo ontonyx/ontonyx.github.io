@@ -11,5 +11,16 @@
     {{ content }}
   </main>
   {% include footer.html %}
+  <script>
+    /* 바깥 사이트(구글 폼, 스토어, 채널, 다른 회사 문서)로 가는 링크는 새 창으로 연다.
+       우리 사이트 안 링크와 mailto: 는 그대로. 새 링크를 만들 때 따로 표시하지 않아도 된다. */
+    document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+      if (a.host !== location.host) {
+        a.target = '_blank';
+        a.rel = (a.rel ? a.rel + ' ' : '') + 'noopener';
+        if (!a.getAttribute('aria-label')) a.setAttribute('aria-label', a.textContent.trim() + ' (새 창)');
+      }
+    });
+  </script>
 </body>
 </html>
