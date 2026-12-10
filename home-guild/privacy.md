@@ -67,7 +67,7 @@ permalink: /home-guild/privacy/
 | Google LLC (미국) — Gemini API (**결제 등급 API 사용: 입력 내용을 모델 학습에 쓰지 않음**) · [Google 개인정보 문의](https://support.google.com/policies?p=privpol_privts) | 알림장 사진 글자 인식 | 알림장 사진 또는 붙여 넣은 글 (아이 별명은 보내지 않음) | 알림장 인식을 쓸 때. Google 은 정책 위반 감시를 위해 제한된 기간만 기록할 수 있음 | 인식이 끝나면 회사 쪽에는 남지 않음 (Google 의 감시용 기록은 Google 이 정한 제한된 기간) |
 | 650 Industries, Inc. (미국) — Expo 알림 · [Expo 문의](https://expo.dev/contact) | 푸시 알림 보내기 | 알림 주소, 알림 글(아이 별명이 들어갈 수 있음) | 알림을 보낼 때 | 알림을 전달하는 동안 |
 | Google LLC (미국) — Firebase Cloud Messaging · [Google 개인정보 문의](https://support.google.com/policies?p=privpol_privts) | 안드로이드 기기로 알림 전달 | 알림 주소, 알림 글 | 알림을 보낼 때 | 알림을 전달하는 동안 |
-| 솔라피 주식회사 (대한민국) — SOLAPI 문자 | 법정대리인 동의 확인 문자 보내기 | 보호자 휴대폰 번호, 문자 내용(아이 별명 등 아이 정보는 넣지 않고 "자녀"로만 적음) | 아이 정보를 저장하기 전 동의할 때. 회사는 휴대폰 번호 전체를 저장하지 않고 가린 번호만 동의 기록에 남김 | 솔라피의 발송 기록 보관 기간 |
+| 솔라피 주식회사 (대한민국) — SOLAPI 문자 | 법정대리인 동의 확인 문자 보내기 | 보호자 휴대폰 번호, 문자 내용(아이 별명 등 아이 정보는 넣지 않고 "자녀"로만 적음) | 아이 정보를 저장하기 전 동의할 때. 회사는 휴대폰 번호 전체를 저장하지 않고 가린 번호만 동의 기록에 남김 | 솔라피의 발송 기록(받는 번호·문자 내용 포함)은 발송일부터 1년 (솔라피 개인정보처리방침 제2조) |
 | The Constant Company, LLC (미국 회사, **서버 위치: 대한민국 서울**) — Vultr 서버 · [Vultr 개인정보 처리방침](https://www.vultr.com/legal/privacy/) | 문자 발송 중계 (동의 확인 문자를 솔라피로 전달) | 보호자 휴대폰 번호, 문자 내용 (위 솔라피 줄과 같음) | 동의 확인 문자를 보낼 때 암호화된 통신으로 전달만 함 | **저장하지 않음** (전달 기록도 남기지 않게 설정) |
 | Functional Software, Inc. (미국) — Sentry · compliance@sentry.io | 앱 오류 기록 | 자동 수집 오류 기록 (IP 주소 저장 안 함) | 오류가 났을 때 | 30일 뒤 자동 삭제 |
 {% comment %}
