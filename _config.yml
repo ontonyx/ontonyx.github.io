@@ -46,7 +46,7 @@ naver_site_verification: "c1e84295cd608205b7dff7039d91f08b16fb80b8"    # 지우�
 # 쿠키 없는 방문 통계: Cloudflare Web Analytics (2026-12-11 대표 결정)
 # Cloudflare 대시보드 → Web Analytics → 사이트의 JS snippet 안 "token" 값만. 이 값은 페이지 소스에 공개되는 값이라 비밀이 아님
 # 비어 있으면 통계 스크립트를 넣지 않음. 바꾸면 /privacy/ (홈페이지 개인정보 처리방침) 2번도 확인
-analytics_cf_token: ""
+analytics_cf_token: "abd0052bfdc24a219bc36ef6b02b1596"
 
 # 서비스 상태 페이지 (UptimeRobot 무료 상태 페이지 주소) — 비어 있으면 안 보임
 status_url: ""
