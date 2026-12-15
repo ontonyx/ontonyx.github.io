@@ -6,7 +6,7 @@
   name_ko: 우리집 길드
   name_en: Home Guild
   tagline: 잔소리 대신, 도장 한 번.
-  summary: 알림장 사진 한 장, 아이가 스스로 챙겨요. 아이가 먼저 체크하면 부모는 저녁에 도장 한 번으로 확인하는 가족 앱입니다.
+  summary: 알림장 사진 한 장, 아이가 스스로 챙겨요. 아이가 먼저 체크하면 부모는 저녁에 도장으로 확인하는 가족 앱입니다.
   status: building
   platforms: [android]
   play_url: ""                 # launched 때 채움
