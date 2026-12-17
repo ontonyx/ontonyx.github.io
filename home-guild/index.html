@@ -63,4 +63,4 @@ description: 잔소리 대신, 도장 한 번. 초등학생 아이가 스스로 
 <div class="card-list">{% for p in rel limit: 3 %}<a href="{{ p.url | relative_url }}" style="background: var(--sf); border-color: var(--ln); color: var(--ink)"><strong>{{ p.title }}</strong></a>{% endfor %}</div>
 {% endif %}
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"우리집 길드","alternateName":"Home Guild","applicationCategory":"LifestyleApplication","operatingSystem":"Android","description":{{ app.summary | jsonify }},"url":"{{ '/home-guild/' | absolute_url }}","publisher":{"@type":"Organization","name":"{{ site.company_en }}"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"우리집 길드","alternateName":"Home Guild","applicationCategory":"LifestyleApplication","operatingSystem":"Android","inLanguage":"ko-KR","audience":{"@type":"PeopleAudience","audienceType":"초등·중학생 아이를 둔 가족 (아이 6~19세)","suggestedMinAge":6,"suggestedMaxAge":19},"description":{{ app.summary | jsonify }},"url":"{{ '/home-guild/' | absolute_url }}","publisher":{"@type":"Organization","name":"{{ site.company_en }}"}}</script>

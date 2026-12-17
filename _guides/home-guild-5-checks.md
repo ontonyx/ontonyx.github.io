@@ -1,6 +1,7 @@
 ---
 title: 아이 폰에 앱 깔기 전 확인할 5가지 (체크리스트)
 app: home-guild
+date: 2026-12-08
 tab: guides
 crumb: 무료 자료
 permalink: /home-guild/guides/5-checks/

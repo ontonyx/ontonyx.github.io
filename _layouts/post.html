@@ -5,7 +5,9 @@ layout: default
   <div class="prose pearl">
     <p class="kicker">{{ page.kind | default: "개발 일기" }}</p>
     <h1>{{ page.title }}</h1>
+    {% include dates.html %}
     {{ content }}
     <p class="tail"><a href="{{ '/articles/' | relative_url }}">← 글 목록</a></p>
   </div>
 </article>
+{% include article-ld.html %}

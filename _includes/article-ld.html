@@ -1,0 +1,7 @@
+{% comment %}
+  글 정보표(Article 구조화 데이터) — 검색엔진·AI가 "누가, 언제, 무엇에 대해" 쓴 글인지 정확히 읽게.
+  질문·답 글, 개발 일기, 무료 자료, 바뀐 것 소식에 붙는다. 별점·가격은 넣지 않는다(실제 리뷰·BM 확정 뒤).
+{% endcomment %}
+{% assign ld_app = site.data.apps | where: "id", page.app | first %}
+{% assign ld_desc = page.answer | default: page.summary | default: page.description | default: site.description %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ ld_desc | strip_html | strip_newlines | jsonify }},"inLanguage":"ko-KR","url":"{{ page.url | absolute_url }}","mainEntityOfPage":"{{ page.url | absolute_url }}"{% if page.date %},"datePublished":"{{ page.date | date_to_xmlschema }}"{% endif %}{% if page.last_modified_at %},"dateModified":"{{ page.last_modified_at | date_to_xmlschema }}"{% elsif page.date %},"dateModified":"{{ page.date | date_to_xmlschema }}"{% endif %},"author":{"@type":"Organization","name":"{{ site.company_en }}","url":"{{ site.url }}"},"publisher":{"@type":"Organization","name":"{{ site.company_en }}","alternateName":"{{ site.company_ko }}","url":"{{ site.url }}","logo":{"@type":"ImageObject","url":"{{ '/assets/brand/ontonyx-mark.svg' | absolute_url }}"}}{% if ld_app %},"about":{"@type":"SoftwareApplication","name":{{ ld_app.name_ko | jsonify }},"url":"{{ '/' | append: ld_app.id | append: '/' | absolute_url }}"}{% endif %}}</script>

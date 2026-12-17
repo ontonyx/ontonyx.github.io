@@ -1,0 +1,10 @@
+{% comment %}
+  올린 날 · 고친 날 (홍보 기본 틀 2-10 AI 노출 ⑤ — 사람과 AI 모두 이 글이 언제 것인지 알게).
+  머리글: date(올린 날 — 모음(_articles·_journal·_guides·_updates) 글은 꼭 적는다. 없으면 Jekyll이 빌드한 날로 채움), last_modified_at(고친 날, 고칠 때마다 손으로 — 사이트맵도 이 값을 씀)
+{% endcomment %}
+{% if page.date or page.last_modified_at %}
+<p class="dates">
+  {% if page.date %}<span>올린 날 <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y.%m.%d' }}</time></span>{% endif %}
+  {% if page.last_modified_at %}{% assign up = page.last_modified_at | date: '%Y-%m-%d' %}{% assign pub = page.date | date: '%Y-%m-%d' %}{% if up != pub %}<span> · 고친 날 <time datetime="{{ up }}">{{ page.last_modified_at | date: '%Y.%m.%d' }}</time></span>{% endif %}{% endif %}
+</p>
+{% endif %}

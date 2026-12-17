@@ -6,7 +6,7 @@
 <title>{{ full_title }}</title>
 <meta name="description" content="{{ desc | strip_html | strip_newlines | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{% if page.collection == "articles" or page.collection == "journal" or page.collection == "guides" or page.collection == "updates" %}article{% else %}website{% endif %}">
 <meta property="og:site_name" content="{{ site.company_en }}">
 <meta property="og:title" content="{{ full_title | escape }}">
 <meta property="og:description" content="{{ desc | strip_html | strip_newlines | escape }}">
@@ -23,5 +23,5 @@
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 {% if site.analytics_cf_token != "" %}<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.analytics_cf_token }}"}'></script>{% endif %}
 {% if page.url == "/" %}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"{{ site.company_en }}","alternateName":"{{ site.company_ko }}","url":"{{ site.url }}","logo":"{{ '/assets/brand/ontonyx-mark.svg' | absolute_url }}","email":"{{ site.contact_email }}"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"{{ site.company_en }}","alternateName":"{{ site.company_ko }}","url":"{{ site.url }}","logo":"{{ '/assets/brand/ontonyx-mark.svg' | absolute_url }}","email":"{{ site.contact_email }}","description":{{ site.description | strip_html | strip_newlines | jsonify }},"knowsLanguage":"ko"}</script>
 {% endif %}

@@ -22,6 +22,8 @@ layout: default
       {% if app.status == "launched" %}<a href="{{ base | append: 'help/' | relative_url }}"{% if page.tab == "help" %} aria-current="page"{% endif %}>도움말</a>{% endif %}
       <a href="{{ base | append: 'privacy/' | relative_url }}"{% if page.tab == "privacy" %} aria-current="page"{% endif %}>개인정보</a>
     </nav>
+    {% if page.collection == "guides" or page.collection == "updates" %}{% include dates.html %}{% endif %}
     {{ content }}
   </div>
 </div>
+{% if page.collection == "guides" or page.collection == "updates" %}{% include article-ld.html %}{% endif %}
