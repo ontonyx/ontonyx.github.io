@@ -42,6 +42,7 @@ business:
 # 검색 등록 (구글 서치 콘솔 · 네이버 서치어드바이저 "HTML 태그" 방식의 content 값만)
 google_site_verification: "HS9xEEe1AFz7i8cVRppuWcvRqAset-alRmS13inQ6w4"   # 지우지 말 것 — 지우면 서치 콘솔 확인이 풀림
 naver_site_verification: "c1e84295cd608205b7dff7039d91f08b16fb80b8"    # 지우지 말 것 — 지우면 서치어드바이저 확인이 풀림
+bing_site_verification: "0F70C99A5D0EC3925302E313E1DFABC9"   # Bing 웹마스터 도구 소유 확인(공개 표시, 비밀 아님)
 
 # 쿠키 없는 방문 통계: Cloudflare Web Analytics (2026-12-11 대표 결정)
 # Cloudflare 대시보드 → Web Analytics → 사이트의 JS snippet 안 "token" 값만. 이 값은 페이지 소스에 공개되는 값이라 비밀이 아님
