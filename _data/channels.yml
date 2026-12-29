@@ -1,12 +1,13 @@
 # 채널 허브: 메인 채널 하나 + 가지 채널. url 이 비어 있으면 화면에 안 보인다.
+# 틱톡·네이버 블로그·스레드·X는 콘텐츠가 쌓인 뒤에 넣는다 (대표 12-30) — 빈 채널을 걸지 않음.
 # 홍보 방향: 메인 하나에서 소통하고, 가지 채널에는 같은 글을 모양만 바꿔 올린다. 모든 길은 이 홈페이지로.
 - name: 메인 채널
   role: main
-  label: "[정해지면 이름]"
-  url: ""
+  label: "유튜브 @ontonyx_app"
+  url: "https://www.youtube.com/@ontonyx_app"
   note: 개발 일기와 소식을 가장 먼저 올리는 곳
 - name: 가지 채널
   role: branch
-  label: "[정해지면 이름]"
-  url: ""
+  label: "인스타그램 @ontonyx"
+  url: "https://www.instagram.com/ontonyx"
   note: 짧은 영상·카드로 같은 이야기를
