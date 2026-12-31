@@ -20,7 +20,7 @@ layout: default
     </dl>
     {% endif %}
     {% if app %}
-    <p class="tail">이 생각을 담아 만든 앱이 <a href="{{ '/' | append: app.id | append: '/' | relative_url }}">{{ app.name_ko }}</a>입니다.</p>
+    <p class="tail">이 생각을 담아 만든 앱이 <a href="{{ '/' | append: app.id | append: '/' | relative_url }}">{{ app.name_ko }}</a>입니다.{% if page.tail %} {{ page.tail }}{% endif %}{% if page.cta %}<br><a href="{{ page.cta.url | relative_url }}">→ {{ page.cta.text }}</a>{% endif %}</p>
     {% endif %}
   </div>
 </article>
