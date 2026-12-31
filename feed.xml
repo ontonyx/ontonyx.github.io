@@ -23,5 +23,19 @@ sitemap: false
       <description>{{ item.summary | default: item.answer | default: item.excerpt | strip_html | strip_newlines | xml_escape }}</description>
     </item>
     {%- endfor %}
+    {%- comment -%} 글이 아직 없을 때도 비지 않게: 회사·앱 주요 페이지 (빌드 시각) {%- endcomment -%}
+    {%- assign key_urls = "/,/home-guild/,/home-guild/beta/,/home-guild/faq/" | split: "," -%}
+    {%- for u in key_urls -%}
+    {%- assign pg = site.pages | where: "url", u | first -%}
+    {%- if pg %}
+    <item>
+      <title>{{ pg.title | default: site.company_ko | xml_escape }}</title>
+      <link>{{ pg.url | absolute_url }}</link>
+      <guid isPermaLink="true">{{ pg.url | absolute_url }}</guid>
+      <pubDate>{{ site.time | date_to_rfc822 }}</pubDate>
+      <description>{{ pg.description | default: site.description | strip_html | strip_newlines | xml_escape }}</description>
+    </item>
+    {%- endif -%}
+    {%- endfor %}
   </channel>
 </rss>
