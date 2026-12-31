@@ -1,0 +1,27 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+{%- comment -%} 새 글 목록(RSS) — 네이버 서치어드바이저 "RSS 제출"용 (2026-12-31 대표 승인). 질문·답 글 + 개발 일기, 최신 20개. 화면에는 안 보임 {%- endcomment -%}
+{%- assign items = site.articles | concat: site.journal | sort: "date" | reverse -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.company_ko }} {{ site.company_en }}</title>
+    <link>{{ site.url }}/</link>
+    <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml" />
+    <description>{{ site.description | xml_escape }}</description>
+    <language>ko</language>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    {%- for item in items limit: 20 %}
+    <item>
+      <title>{{ item.title | xml_escape }}</title>
+      <link>{{ item.url | absolute_url }}</link>
+      <guid isPermaLink="true">{{ item.url | absolute_url }}</guid>
+      <pubDate>{{ item.date | date_to_rfc822 }}</pubDate>
+      <description>{{ item.summary | default: item.answer | default: item.excerpt | strip_html | strip_newlines | xml_escape }}</description>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>
